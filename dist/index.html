@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Damper Band Auditor · Day 005</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#163247;font:15px/1.5 system-ui,sans-serif}header{background:#10293b;color:white;padding:17px 5%;display:flex;align-items:center;gap:18px;flex-wrap:wrap}b{font-size:19px}small{font:600 12px monospace;letter-spacing:1.4px;color:#00756c}header small,.scene small{color:#77ddce}button,select{border:1px solid #bacad3;border-radius:7px;background:white;color:inherit;padding:10px;font:inherit}button{margin-left:auto;background:#8ce8da;color:#10293b;border:none;font-weight:650;cursor:pointer}
+main{width:min(1120px,93%);margin:30px auto}h1,h2{letter-spacing:-.04em;margin:7px 0;line-height:1.18}h1{font-size:clamp(28px,4vw,43px)}h2{font-size:21px}p,footer{color:#496273;margin:10px 0 18px}section,.grid{display:grid;gap:16px}section,article{background:white;border-radius:14px;padding:22px;border:1px solid #dbe3e9}section{grid-template-columns:repeat(4,1fr)}label{font-weight:600}input,select{width:100%;display:block;margin-top:8px}input{height:30px;accent-color:#00756c}output{float:right;color:#00756c;font-variant-numeric:tabular-nums}
+#message{margin:15px 0;padding:13px 18px;font-weight:600;border-radius:8px;background:#d1eee7;color:#06554f}#message.warn{color:#843807;background:#ffe8cb}.grid{grid-template-columns:1.65fr 1fr;margin-bottom:16px}.scene{background:#10293b;color:#fff}.legend{color:#62efcc;display:flex;gap:16px;flex-wrap:wrap}.legend span:nth-child(2){color:#ffab68}.legend span:last-child{color:#bbccda}svg{width:100%}#chart{margin:26px 0}#chart strong{float:right}i{display:block;background:#e6eef3;margin:7px 0 16px;border-radius:5px}i div{height:11px;background:#008775;border-radius:5px}i:last-child div{background:#5376a5}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;text-align:right;border-bottom:1px solid #deeaee}th{background:#eef4f7}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}article,label{min-width:0}footer{font-size:13px;margin:20px 0}
+@media(max-width:850px){section{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}header small{display:none}}@media(max-width:540px){section{grid-template-columns:1fr}header{gap:5px;padding:12px 3%}b{font-size:16px}button{font-size:12px}article{padding:14px}td,th{padding:5px;font-size:12px}.legend{font-size:12px;gap:10px}main{margin-top:16px}}
+#compare{margin-top:12px;font-variant-numeric:tabular-nums}#compare div{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid #e0e9eb}
+.key{color:#007469;font-size:13px}.key span{color:#855643}.scene svg{margin:18px 0}.scene h2{font-variant-numeric:tabular-nums}#plot{max-height:230px}
+</style>
+<header><b>∿ &nbsp; Damper Band Auditor</b><small>ENGINEERING 365 &nbsp; / &nbsp; 005</small><button id="save">Export JSON ↓</button></header>
+<main><small>MACHINE DYNAMICS &nbsp; / &nbsp; 10 HZ SUPPORT MODE</small>
+<h1>Which speeds exceed the motion limits?</h1>
+<p>Compare 36 tuned mass dampers under harmonic forcing. Inspect how an intermediate support stiffness can hide a resonance from endpoint checks.</p>
+<section>
+<label>Cartridge<select id="pick"><option value="baseline">Endpoint winner</option><option value="optimal">Continuous winner</option><option value="0">#0 · 8.6 Hz / 6%</option><option value="1">#1 · 8.6 Hz / 10%</option><option value="2">#2 · 8.6 Hz / 14%</option><option value="3">#3 · 8.6 Hz / 18%</option><option value="4">#4 · 8.6 Hz / 22%</option><option value="5">#5 · 8.6 Hz / 26%</option><option value="6">#6 · 9.0 Hz / 6%</option><option value="7">#7 · 9.0 Hz / 10%</option><option value="8">#8 · 9.0 Hz / 14%</option><option value="9">#9 · 9.0 Hz / 18%</option><option value="10">#10 · 9.0 Hz / 22%</option><option value="11">#11 · 9.0 Hz / 26%</option><option value="12">#12 · 9.4 Hz / 6%</option><option value="13">#13 · 9.4 Hz / 10%</option><option value="14">#14 · 9.4 Hz / 14%</option><option value="15">#15 · 9.4 Hz / 18%</option><option value="16">#16 · 9.4 Hz / 22%</option><option value="17">#17 · 9.4 Hz / 26%</option><option value="18">#18 · 9.8 Hz / 6%</option><option value="19">#19 · 9.8 Hz / 10%</option><option value="20">#20 · 9.8 Hz / 14%</option><option value="21">#21 · 9.8 Hz / 18%</option><option value="22">#22 · 9.8 Hz / 22%</option><option value="23">#23 · 9.8 Hz / 26%</option><option value="24">#24 · 10.2 Hz / 6%</option><option value="25">#25 · 10.2 Hz / 10%</option><option value="26">#26 · 10.2 Hz / 14%</option><option value="27">#27 · 10.2 Hz / 18%</option><option value="28">#28 · 10.2 Hz / 22%</option><option value="29">#29 · 10.2 Hz / 26%</option><option value="30">#30 · 10.6 Hz / 6%</option><option value="31">#31 · 10.6 Hz / 10%</option><option value="32">#32 · 10.6 Hz / 14%</option><option value="33">#33 · 10.6 Hz / 18%</option><option value="34">#34 · 10.6 Hz / 22%</option><option value="35">#35 · 10.6 Hz / 26%</option></select></label>
+<label>Stiffness range <output id="spreadOut"></output><input id="spread" type="range" min="0" max="40" value="25"></label>
+<label>Force <output id="forceOut"></output><input id="force" type="range" min="50" max="180" step="5" value="100"></label>
+<label>Stroke limit <output id="travelOut"></output><input id="travel" type="range" min="3" max="10" step=".25" value="6"></label>
+</section>
+<div id="message" role="status">Computing envelopes…</div>
+<div class="grid"><article class="scene"><small>01 &nbsp; / &nbsp; LIMIT USAGE · %</small><h2 id="title"></h2>
+<svg viewBox="0 0 600 255" id="plot" role="img" aria-label="Peak motion relative to limits against shaft speed"></svg>
+<div class="legend"><span>━ Continuous stiffness</span><span>┄ Endpoints only</span><span>··· 100% limit</span></div>
+</article><article><small>02 &nbsp; / &nbsp; WORST SUPPORT AT CURSOR</small><h2 id="speed"></h2>
+<input type="range" aria-label="Speed in RPM" id="cursor" min="540" max="660" value="540" step=".1">
+<div id="chart"></div><div id="compare"></div></article></div>
+<article><small>03 &nbsp; / &nbsp; CARTRIDGE COMPARISON</small><div class="scroll"><table><thead><tr><th>Rule</th><th>ID</th><th>Endpoint peak</th><th>Full peak</th><th>Over limit · RPM</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<footer>Simulated steady state · 100 kg primary mass · 5 kg absorber · 2 mm primary limit · peak one-sided amplitudes. Each speed may have a different worst support. No transient or impact model. Educational only. AI-assisted.</footer></main>
+<script type="module">const defaults={"spread":0.25,"forceN":100,"primaryMM":2,"strokeMM":6};
+/** Fixed 100 kg mode, 5 kg cartridge, 10 Hz reference, 1.5% primary damping. */
+const rpm0=600, mu=.05, c=.03, K=100*(20*Math.PI)**2;
+const catalog=[.86,.90,.94,.98,1.02,1.06].flatMap(tune=>
+  [.06,.10,.14,.18,.22,.26].map(damping=>({tune,damping})));
+const bounds=[-.19,.21]; // z = (rpm/600)^2 - 1
+const U=[1,1];
+const sum=(...ps)=>ps.reduce((a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]??0)+(b[i]??0)));
+const scale=(a,s)=>a.map(x=>s*x);
+const times=(a,b)=>{
+  const c=Array(a.length+b.length-1).fill(0);
+  a.forEach((x,i)=>b.forEach((y,j)=>c[i+j]+=x*y));
+  return c;
+};
+const sq=p=>times(p,p);
+const diff=p=>p.slice(1).map((x,i)=>x*(i+1));
+const val=(p,x)=>p.reduceRight((s,a)=>s*x+a,0);
+const unique=a=>a.sort((x,y)=>x-y).filter((x,i,b)=>!i||x-b[i-1]>1e-10);
+
+/** Distinct real roots on a closed interval. Zero polynomial has no isolated roots. */
+function roots(poly,l,r){
+  const norm=Math.max(...poly.map(Math.abs));
+  if(!norm)return [];
+  const p=poly.map(x=>x/norm);
+  while(p.length&&Math.abs(p.at(-1))<1e-15)p.pop();
+  if(p.length<2)return [];
+  if(p.length===2){
+    const x=p[0]===0?0:-p[0]/p[1];return x>=l&&x<=r?[x]:[];
+  }
+  const knots=unique([l,...roots(diff(p),l,r),r]);
+  const out=knots.filter(x=>Math.abs(val(p,x))<1e-13);
+  for(let i=1;i<knots.length;i++){
+    let a=knots[i-1],b=knots[i],fa=val(p,a);
+    if(fa*val(p,b)>=0)continue;
+    for(let k=0;k<52&&b-a>1e-14;k++){
+      const x=(a+b)/2;
+      const fx=val(p,x);if(fx===0){a=b=x;break;}
+      if(fa*fx>0)a=x;else b=x;
+    }
+    out.push((a+b)/2);
+  }
+  return unique(out);
+}
+function check(s,d){
+  const valid=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
+  if(!s||!valid(s.spread,0,.4)||!valid(s.forceN,1,500)||!valid(s.primaryMM,.1,20)
+    ||!valid(s.strokeMM,.1,50)||!valid(d?.tune,.8,1.2)||!valid(d.damping,.04,.4))
+    throw new RangeError('Check stiffness spread, force, motion limits and tuning');
+}
+function projected(q,s,endpoints){
+  if(endpoints)return 1+(q>1?1:-1)*s.spread;
+  return Math.min(1+s.spread,Math.max(1-s.spread,q));
+}
+/** At fixed speed both amplitudes attain their maxima at the same support. */
+function response(s,d,rpm,endpoints=false){
+  check(s,d);
+  if(!Number.isFinite(rpm)||rpm<0||rpm>1200)throw new RangeError('Invalid speed');
+  const u=(rpm/rpm0)**2,a=d.tune**2,b=2*d.tune*d.damping,H=(a-u)**2+b*b*u;
+  const q=u+mu*u*(a*(a-u)+b*b*u)/H;
+  const stiffness=projected(q,s,endpoints);
+  const primary=s.forceN*1000/K/Math.hypot(stiffness-q,Math.sqrt(u)*(c+mu*b*u*u/H));
+  const stroke=primary*u/Math.sqrt(H);
+  const x=primary/s.primaryMM,y=stroke/s.strokeMM;
+  return {rpm,stiffness,primary,stroke,use:Math.max(x,y),limit:x>=y?'primary':'stroke'};
+}
+const rpm=z=>rpm0*Math.sqrt(1+z);
+function audit(s,d,endpoints=false){
+  check(s,d);
+  const a=d.tune**2,b=2*d.tune*d.damping,V=[a-1,-1],u2=sq(U);
+  const H=sum(sq(V),scale(U,b*b));
+  const Q=times(U,sum(H,scale(V,mu*a),scale(U,mu*b*b)));
+  const J=times(U,sq(sum(scale(H,c),scale(u2,mu*b))));
+  const F=s.forceN*1000/K;
+  const numerators=[scale(sq(H),(F/s.primaryMM)**2),scale(times(u2,H),(F/s.strokeMM)**2)];
+  const switches=endpoints?[1]:[1-s.spread,1+s.spread];
+  const cuts=unique([...bounds,...switches.flatMap(p=>roots(sum(Q,scale(H,-p)),...bounds))]);
+  const at=z=>response(s,d,rpm(z),endpoints);
+  let peak=at(cuts[0]);
+  const edges=[...cuts];
+  for(let i=1;i<cuts.length;i++){
+    const l=cuts[i-1],r=cuts[i],mid=(l+r)/2,q=val(Q,mid)/val(H,mid);
+    const p=projected(q,s,endpoints);
+    const D=p===q?J:sum(J,sq(sum(scale(H,p),scale(Q,-1))));
+    for(const N of numerators){
+      const deriv=sum(times(diff(N),D),scale(times(N,diff(D)),-1));
+      for(const z of [l,r,...roots(deriv,l,r)]){
+        const point=at(z);if(point.use>peak.use)peak=point;
+      }
+      edges.push(...roots(sum(N,scale(D,-1)),l,r));
+    }
+  }
+  const sorted=unique(edges),bands=[];
+  for(let i=1;i<sorted.length;i++){
+    const l=sorted[i-1],r=sorted[i];
+    if(at((l+r)/2).use>1){
+      if(bands.length&&Math.abs(bands.at(-1)[1]-rpm(l))<1e-7)bands.at(-1)[1]=rpm(r);
+      else bands.push([rpm(l),rpm(r)]);
+    }
+  }
+  return {peak,bands,width:bands.reduce((a,[l,r])=>a+r-l,0)};
+}
+function study(s){
+  const rows=catalog.map((d,id)=>({id,...d,full:audit(s,d),ends:audit(s,d,true)}));
+  const best=k=>rows.reduce((a,b)=>b[k].peak.use<a[k].peak.use?b:a).id;
+  return {inputs:s,optimal:best('full'),baseline:best('ends'),rows};
+}
+
+
+const el=id=>document.getElementById(id);
+const num=id=>Number(el(id).value);
+const pct=v=>(100*v).toFixed(2)+'%';
+const bands=r=>r.bands.map(b=>b.map(x=>x.toFixed(2)).join('–')).join(', ')||'None';
+let data,item;
+function draw(){
+  const s=data.inputs,r=num('cursor'),d=item;
+  const hit=response(s,d,r),end=response(s,d,r,true);
+  el('speed').textContent=r.toFixed(1)+' RPM';
+  el('chart').innerHTML=[['Primary',hit.primary,s.primaryMM],['Stroke',hit.stroke,s.strokeMM]].map(([name,v,max])=>
+    name+'<strong>'+v.toFixed(3)+' / '+max+' mm</strong><i><div style="width:'+Math.min(100,100*v/max)+'%;background:'+(v>max?'#ac4e19':'#008775')+'"></div></i>').join('');
+  el('compare').innerHTML=[['Stiffness / nominal',hit.stiffness.toFixed(5)],['Full usage',pct(hit.use)],['Endpoint usage',pct(end.use)]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('');
+  const yMax=Math.ceil(Math.max(1.1,d.full.peak.use*1.08)*4)/4;
+  const X=f=>50+(f-540)*4.375,Y=u=>220-200*u/yMax;
+  let svg='';
+  for(let j=0;j<=4;j++){
+    const y=Y(j*yMax/4),f=540+30*j;
+    svg+='<path stroke="#395267" d="M50 '+y+'H575"/><text x="40" y="'+(y+5)+'" text-anchor="end">'+Math.round(25*j*yMax)+'</text><text x="'+X(f)+'" y="244" text-anchor="middle">'+f+'</text>';
+  }
+  for(const [l,h] of d.full.bands)svg+='<rect fill="#ff924b" opacity=".18" x="'+X(l)+'" width="'+(X(h)-X(l))+'" y="20" height="200"/>';
+  svg+='<path stroke="#bbccda" stroke-dasharray="3 4" d="M50 '+Y(1)+'H575"/>';
+  for(const e of [true,false]){
+    const points=Array.from({length:481},(_,i)=>540+i/4).concat((e?d.ends:d.full).peak.rpm).sort((a,b)=>a-b);
+    svg+='<polyline fill="none" stroke-width="3" '+(e?'stroke="#ffab68" stroke-dasharray="7 5"':'stroke="#62efcc"')+' points="'+points.map(f=>X(f)+','+Y(response(s,d,f,e).use).toFixed(3)).join(' ')+'"/>';
+  }
+  el('plot').innerHTML='<g fill="#cadce7" font-size="14">'+svg+'<path stroke="white" d="M'+X(r)+' 20V220"/><circle cx="'+X(r)+'" cy="'+Y(hit.use)+'" r="5" fill="#62efcc"/></g>';
+}
+function refresh(){
+  try{
+    const s={...defaults,spread:num('spread')/100,forceN:num('force'),strokeMM:num('travel')};
+    el('spreadOut').textContent='±'+num('spread')+'%';el('forceOut').textContent=s.forceN+' N';el('travelOut').textContent=s.strokeMM+' mm';
+    data=study(s);
+    const key=el('pick').value;
+    item=data.rows[key==='optimal'||key==='baseline'?data[key]:Number(key)];
+    el('title').textContent='#'+item.id+' · '+(item.tune*10).toFixed(1)+' Hz · '+Math.round(item.damping*100)+'% damping';
+    const a=item.full.peak;
+    el('message').textContent=(a.use>1?'Over limit':'Within limits')+' · '+pct(a.use)+' peak · '+a.limit+' at '+a.rpm.toFixed(2)+' RPM · '+data.rows.filter(d=>d.full.peak.use<=1).length+' of 36 pass';
+    el('message').className=a.use>1?'warn':'';
+    el('rows').innerHTML=[['Continuous',data.optimal],['Endpoints',data.baseline],['Selected',item.id]].map(([name,id])=>{
+      const d=data.rows[id];
+      return '<tr><td>'+name+'</td><td>'+id+'</td><td>'+pct(d.ends.peak.use)+'</td><td>'+pct(d.full.peak.use)+'</td><td>'+bands(d.full)+'</td></tr>';
+    }).join('');
+    draw();el('save').disabled=false;
+  }catch(e){el('message').textContent=e.message;el('save').disabled=true;}
+}
+for(const id of ['spread','force','travel'])el(id).oninput=refresh;
+el('pick').onchange=refresh;el('cursor').oninput=draw;
+el('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({...data,selected:item.id,cursor:response(data.inputs,item,num('cursor'))})],{type:'application/json'}));
+  link.download='damper-audit.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+refresh();
+</script></html>

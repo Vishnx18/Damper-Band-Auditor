@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Damper Band Auditor · Day 005</title><style>/*style*/</style>
+<header><b>∿ &nbsp; Damper Band Auditor</b><small>ENGINEERING 365 &nbsp; / &nbsp; 005</small><button id="save">Export JSON ↓</button></header>
+<main><small>MACHINE DYNAMICS &nbsp; / &nbsp; 10 HZ SUPPORT MODE</small>
+<h1>Which speeds exceed the motion limits?</h1>
+<p>Compare 36 tuned mass dampers under harmonic forcing. Inspect how an intermediate support stiffness can hide a resonance from endpoint checks.</p>
+<section>
+<label>Cartridge<select id="pick"><option value="baseline">Endpoint winner</option><option value="optimal">Continuous winner</option><!--options--></select></label>
+<label>Stiffness range <output id="spreadOut"></output><input id="spread" type="range" min="0" max="40" value="25"></label>
+<label>Force <output id="forceOut"></output><input id="force" type="range" min="50" max="180" step="5" value="100"></label>
+<label>Stroke limit <output id="travelOut"></output><input id="travel" type="range" min="3" max="10" step=".25" value="6"></label>
+</section>
+<div id="message" role="status">Computing envelopes…</div>
+<div class="grid"><article class="scene"><small>01 &nbsp; / &nbsp; LIMIT USAGE · %</small><h2 id="title"></h2>
+<svg viewBox="0 0 600 255" id="plot" role="img" aria-label="Peak motion relative to limits against shaft speed"></svg>
+<div class="legend"><span>━ Continuous stiffness</span><span>┄ Endpoints only</span><span>··· 100% limit</span></div>
+</article><article><small>02 &nbsp; / &nbsp; WORST SUPPORT AT CURSOR</small><h2 id="speed"></h2>
+<input type="range" aria-label="Speed in RPM" id="cursor" min="540" max="660" value="540" step=".1">
+<div id="chart"></div><div id="compare"></div></article></div>
+<article><small>03 &nbsp; / &nbsp; CARTRIDGE COMPARISON</small><div class="scroll"><table><thead><tr><th>Rule</th><th>ID</th><th>Endpoint peak</th><th>Full peak</th><th>Over limit · RPM</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<footer>Simulated steady state · 100 kg primary mass · 5 kg absorber · 2 mm primary limit · peak one-sided amplitudes. Each speed may have a different worst support. No transient or impact model. Educational only. AI-assisted.</footer></main>
+<script type="module">/*script*/</script></html>

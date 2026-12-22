@@ -1,0 +1,12 @@
+{
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "checks": 72,
+  "max_use_error": 9.325873406851315e-15,
+  "edges": 86,
+  "max_edge_error_rpm": 3.069544618483633e-12,
+  "winners": [
+    14,
+    20
+  ]
+}
